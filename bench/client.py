@@ -29,7 +29,7 @@ def ask(model, state, questions):
     calls = []  # one entry per attempt, so retried requests stay traceable too
     for attempt in range(1, 5):
         rid = str(uuid.uuid4())
-        headers = {"Authorization": f"Bearer {os.environ[m['env']]}", "Content-Type": "application/json", "X-Request-ID": rid}
+        headers = {"Authorization": f"Bearer {os.environ[m['env']]}", "Content-Type": "application/json", "X-Request-ID": rid, **m.get("headers", {})}
         sent = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         t0 = time.perf_counter()
         try:

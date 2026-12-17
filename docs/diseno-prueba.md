@@ -101,3 +101,10 @@ Con registros de 8K (entran los dos modelos), los mismos 10 registros:
 - **Precio de SubQ:** 0.05 $ por millón de tokens de entrada (antes 0.09 $).
 - La ejecución del 10 de octubre se conserva en `results/run-2026-10-10/`. Con las mismas peticiones, SubQ dio respuestas distintas (solo el 11 % idénticas byte a byte) y bajó su acierto hasta 30K del 96.7 % al 94.4 %. Jev no cambió.
 - El ejecutor guarda por cada intento un `X-Request-ID` propio, la hora exacta de envío y los identificadores del servidor.
+
+## Versiones de Jev (2026-12-17): 1.14.0 y 1.16.0
+
+- La ejecución del 13 de octubre usó `jev-1.13.0`. Jev 1.14 salió al día siguiente y Jev 1.16, el 16 de diciembre. Se repiten todas las peticiones de Jev con `jev-1.14.0` y `jev-1.16.0`, con la versión fijada (`jev-latest` apunta a 1.14) y alternando cuál va primero.
+- **Contexto largo:** los registros de 64K a 256K también se envían enteros, con la cabecera `TypeSafe-Danger-Zone-Long-Context: true`, que sube el límite a 262K tokens. Los de 360K (335K tokens) siguen sin caber.
+- **SubQ no se repite:** sus cifras siguen siendo las del 13 de octubre.
+- Ejecutor: `bench/run_jev_versions.py`. Comparación pareada (McNemar exacto, sin corregir que las 12 preguntas de un registro no son independientes): `bench/compare_jev_versions.py`. Datos: `results/jev-versions-2026-12-17/`.
