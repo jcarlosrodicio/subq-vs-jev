@@ -11,12 +11,11 @@ from pathlib import Path
 
 import generate as g
 from client import MODELS, ask
-from run import JEV_LIMIT, ROOT, tasks
+from run import JEV_LIMIT, JEV_LONG_CONTEXT, ROOT, tasks
 
 VERSIONS = ["jev-1.14.0", "jev-1.16.0"]
 for v in VERSIONS:
     MODELS[v] = {**MODELS["jev"], "model": v}
-    MODELS[v + "-long"] = {**MODELS[v], "headers": {"TypeSafe-Danger-Zone-Long-Context": "true"}}
 
 
 def main():
@@ -44,7 +43,7 @@ def main():
                 for v in order:
                     if (v, case["id"], task, chunk) in done:
                         continue
-                    r = ask(v + "-long" if long_context else v, state, questions)
+                    r = ask(v, state, questions, JEV_LONG_CONTEXT if long_context else None)
                     r.update(case=case["id"], length=length, log=log_idx, task=task, chunk=chunk, model="jev",
                              long_context=long_context, n_questions=len(questions),
                              at=datetime.now(timezone.utc).isoformat(timespec="seconds"))

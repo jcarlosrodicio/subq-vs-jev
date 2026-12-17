@@ -231,6 +231,15 @@ h3 { font: 600 18px var(--mono); margin: 32px 0 10px; }
 .cost .row span:not(:first-child) { text-align: right; }
 .cost .row.h { color: var(--ink-3); font-size: 12px; }
 
+/* versions */
+.versions { font-size: 14px; }
+.versions .row { display: grid; grid-template-columns: 1fr repeat(3, 84px); gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.versions .row span:not(:first-child) { text-align: right; }
+.versions .row.h { color: var(--ink-3); font-size: 12px; }
+.versions small { font-size: 11px; font-weight: 400; }
+.versions .row span:not(:first-child) small { display: block; color: var(--ink-3); }
+@media (max-width: 520px) { .versions .row { grid-template-columns: 1fr repeat(3, 62px); gap: 8px; } .versions .row > span:first-child small { display: block; } }
+
 /* takeaways */
 .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .takeaways h3 { margin: 0 0 10px; font-size: 20px; }

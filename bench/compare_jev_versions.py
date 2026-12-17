@@ -1,8 +1,9 @@
-"""Compare Jev versions on the same requests: run analyze.py per version, then test the paired differences.
+"""Compare versions on the same requests: run analyze.py per Jev version, then test the paired differences.
 
 Usage: python bench/compare_jev_versions.py
 Jev 1.13 and SubQ come from the 13 October run; 1.14 and 1.16 from results/jev-versions-2026-12-17.
-Writes one <version>.results.json per version (same format as the site's) and prints the comparison.
+Writes one <version>.results.json per version (same format as the site's), prints the comparison and writes
+the table of versions on the site, where Jev 1.16 and SubQ Snap 1.3 come from the main run (site/data/results.json).
 """
 import json
 import math
@@ -14,7 +15,7 @@ import generate as g
 from analyze import FAMILIES, ROOT, combine_chunks, grade
 
 DIR = ROOT / "results/jev-versions-2026-12-17"
-OLD = [json.loads(l) for l in (ROOT / "results/raw/answers.jsonl").read_text().splitlines()]
+OLD = [json.loads(l) for l in (ROOT / "results/run-2026-10-13/answers.jsonl").read_text().splitlines()]
 SUBQ = [r for r in OLD if r["model"] == "subq"]
 RAW = {"1.13": [r for r in OLD if r["model"] == "jev"],
        "1.14": [json.loads(l) for l in (DIR / "jev-1.14.0.jsonl").read_text().splitlines()],
@@ -83,6 +84,20 @@ def main():
         print("  automation by length", {(a["series"], a["length"] // 1000): (a["coverage"], a["error"]) for a in r["automation"]["by_length"] if a["series"] != "subq"})
         print("  robustness", r["robustness"]["jev"])
         print("  errors", r["errors"])
+
+
+    main_run = json.loads((ROOT / "site/data/results.json").read_text())
+    table = []
+    for name, model, r in [("Jev 1.13", "jev", res["1.13"]), ("Jev 1.14", "jev", res["1.14"]), ("Jev 1.16", "jev", main_run),
+                           ("SubQ Snap Preview", "subq", res["1.13"]), ("SubQ Snap 1.3", "subq", main_run)]:
+        acc = {(b["series"], b["length"]): b["acc"] for b in r["by_length"]}
+        cells = {}
+        for key, length in [("k256", 256_000), ("k360", 360_000)]:
+            chunked = (model, length) not in acc
+            cells[key] = {"acc": acc[("jev_chunked" if chunked else model, length)], "chunked": chunked}
+        table.append({"name": name, "model": model, "date": r["meta"]["last_call"],
+                      "short": {"acc": r["head_to_head"][model]["overall"]["acc"]}, **cells})
+    (ROOT / "site/data/versions.json").write_text(json.dumps(table, indent=1))
 
 
 if __name__ == "__main__":
