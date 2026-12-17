@@ -9,8 +9,8 @@ import uuid
 from datetime import datetime, timezone
 
 MODELS = {
-    "jev": {"url": "https://api.typesafe.ai/v1/systemone", "env": "JEV_API_KEY", "model": "jev-latest"},
-    "subq": {"url": "https://api.subq.ai/v1/systemone", "env": "SUBQ_API_KEY", "model": "subq-snap-preview"},
+    "jev": {"url": "https://api.typesafe.ai/v1/systemone", "env": "JEV_API_KEY", "model": "jev-1.16.0"},
+    "subq": {"url": "https://api.subq.ai/v1/systemone", "env": "SUBQ_API_KEY", "model": "subq-snap-1.3"},
 }
 CA = "/etc/ssl/cert.pem"
 CONTEXT = ssl.create_default_context(cafile=CA) if os.path.exists(CA) else None
@@ -23,13 +23,13 @@ def server_ids(headers):
     return {h: headers[h] for h in SERVER_ID_HEADERS if headers and headers.get(h)}
 
 
-def ask(model, state, questions):
+def ask(model, state, questions, extra_headers=None):
     m = MODELS[model]
     body = json.dumps({"model": m["model"], "state": state, "questions": questions}).encode()
     calls = []  # one entry per attempt, so retried requests stay traceable too
     for attempt in range(1, 5):
         rid = str(uuid.uuid4())
-        headers = {"Authorization": f"Bearer {os.environ[m['env']]}", "Content-Type": "application/json", "X-Request-ID": rid}
+        headers = {"Authorization": f"Bearer {os.environ[m['env']]}", "Content-Type": "application/json", "X-Request-ID": rid, **(extra_headers or {})}
         sent = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         t0 = time.perf_counter()
         try:

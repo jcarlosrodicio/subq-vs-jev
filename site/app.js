@@ -1,7 +1,7 @@
 (async function () {
-  const data = await fetch("data/results.json").then((r) => r.json());
+  const [data, versions] = await Promise.all(["results", "versions"].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
   const LENS = data.meta.lengths;
-  const SHARED = LENS.filter((l) => l <= 30000);
+  const JEV_WINDOW = 262144; // with the opt-in long-context header
   const COLOR = { subq: "var(--subq)", jev: "var(--jev)", jev_chunked: "var(--jev)" };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const seen = new Set(); // components that already played their entrance animation
@@ -47,7 +47,7 @@
   }
   const row = (series, length) => data.by_length.find((r) => r.series === series && r.length === length);
   const lat = (series, length) => data.latency.find((r) => r.series === series && r.length === length);
-  const longSeries = (l) => (l > 30000 ? "jev_chunked" : "jev");
+  const longSeries = (l) => (l > JEV_WINDOW ? "jev_chunked" : "jev");
   const autoAt = (s, l) => data.automation.by_length.find((x) => x.series === s && x.length === l).coverage;
 
   // ---------- numbers used in the copy ----------
@@ -60,15 +60,21 @@
       answers: num(data.meta.answers_graded, 0),
       logs: data.meta.logs_per_length,
       cellq: data.meta.logs_per_length * 2,
-      short: pct(short),
+      short: pct(short, 0),
       subq360: pct(row("subq", 360000).acc),
       jev360: pct(row("jev_chunked", 360000).acc),
       subqece: num(cal.shared.subq.ece, 3),
       jevece: num(cal.shared.jev.ece, 3),
       subqecelong: num(cal.long.subq.ece, 3),
-      jevcece: num(cal.long.jev_chunked.ece, 3),
+      jevecelong: num(cal.long.jev.ece, 3),
       subq75: pct(bin75.acc, 0),
-      jevsame: pct(rb.jev.repeat_same_answer_rate),
+      jev256: pct(row("jev", 256000).acc),
+      jevc256: pct(row("jev_chunked", 256000).acc),
+      subq256: pct(row("subq", 256000).acc),
+      jevx256: pct(row("jev", 256000).families.X1.acc, 0),
+      jevcount360: pct(row("jev_chunked", 360000).families.A2.acc, 0),
+      subqa2k: pct(row("subq", 2000).families.A1.acc, 0),
+      subqa360: pct(row("subq", 360000).families.A1.acc, 0),
       jevshuffle: Math.round(rb.jev.option_shuffle_flip_rate * rb.jev.option_shuffle_n),
       n: rb.jev.option_shuffle_n,
       date: new Date(data.meta.first_call).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" }),
@@ -77,21 +83,18 @@
       jevshort: pct(data.head_to_head.jev.overall.acc),
       s30: pct(row("subq", 30000).acc),
       s64: pct(row("subq", 64000).acc),
-      s360: pct(row("subq", 360000).acc),
-      subq8: num(lat("subq", 8000).p50, 2),
-      subq128: num(lat("subq", 128000).p50, 2),
       jev8: num(lat("jev", 8000).p50, 2),
-      jevc360: pct(row("jev_chunked", 360000).acc),
       jeva1: pct(data.head_to_head.jev.families.A1.acc),
       subqa1: pct(data.head_to_head.subq.families.A1.acc),
       autos30: pct(autoAt("subq", 30000), 0),
       autos360: pct(autoAt("subq", 360000), 0),
-      autojmin: pct(Math.min(...LENS.filter((l) => l > 30000).map((l) => autoAt("jev_chunked", l))), 0),
-      autojmax: pct(Math.max(...LENS.filter((l) => l > 30000).map((l) => autoAt("jev_chunked", l))), 0),
+      autoj256: pct(autoAt("jev", 256000), 0),
       jevident: pct(rb.jev.repeat_identical_rate, 0),
       subqident: pct(rb.subq.repeat_identical_rate, 0),
       subqshuffle: Math.round(rb.subq.option_shuffle_flip_rate * rb.subq.option_shuffle_n),
       speedup: num(lat("subq", 8000).p50 / lat("jev", 8000).p50, 1),
+      jev256s: num(lat("jev", 256000).p50, 2),
+      subq256s: num(lat("subq", 256000).p50, 2),
     };
   }
 
@@ -166,6 +169,7 @@
     const l8s = lat("subq", 8000).p50, l8j = lat("jev", 8000).p50;
     const lines = [
       [T().r_short, data.head_to_head.subq.overall.acc, data.head_to_head.jev.overall.acc, (x) => P(x)],
+      [T().r_256, row("subq", 256000).acc, row("jev", 256000).acc, (x) => P(x)],
       [T().r_long, row("subq", 360000).acc, row("jev_chunked", 360000).acc, (x) => P(x), T().r_chunked],
       [T().r_calib, data.calibration.shared.subq.ece, data.calibration.shared.jev.ece, (x) => num(x, 3)],
       [T().r_repeat, rb.subq.repeat_identical_rate, rb.jev.repeat_identical_rate, (x) => P(x, 0)],
@@ -204,7 +208,7 @@
       h("span", { class: "len" }, r, K(l));
       const wrap = h("div", { class: "strip-wrap" }, r);
       const strip = h("div", { class: "strip" }, wrap);
-      h("div", { class: "window", style: `width:${(Math.min(l, 32768) / max) * 100}%` }, wrap);
+      h("div", { class: "window", style: `width:${(Math.min(l, JEV_WINDOW) / max) * 100}%` }, wrap);
       for (let c = 29000; c < l; c += 29000) h("div", { class: "cut", style: `left:${(c / max) * 100}%` }, wrap);
       return { strip, l };
     });
@@ -226,16 +230,16 @@
     const H = W < 600 ? 300 : 380;
     const m = { l: 40, r: W < 600 ? 42 : 56, t: 22, b: 34 };
     const lx = (l) => m.l + ((Math.log(l) - Math.log(LENS[0])) / (Math.log(LENS.at(-1)) - Math.log(LENS[0]))) * (W - m.l - m.r);
-    const y = (a) => m.t + (1 - (a - 0.4) / 0.6) * (H - m.t - m.b);
+    const y = (a) => m.t + (1 - (a - 0.6) / 0.4) * (H - m.t - m.b);
     const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": T().s1_title }, fig);
 
-    const xw = lx(32768);
+    const xw = lx(JEV_WINDOW);
     h("rect", { class: "band", x: m.l, y: m.t, width: xw - m.l, height: H - m.t - m.b }, svg);
-    h("text", { class: "lbl", x: m.l + 6, y: H - m.b - 8, style: "fill:var(--jev)" }, svg, T().s1_window + " · 32.7K");
+    h("text", { class: "lbl", x: m.l + 6, y: H - m.b - 8, style: "fill:var(--jev)" }, svg, T().s1_window + " · 262K");
     h("text", { class: "lbl", x: xw - 7, y: H - m.b - 8, "font-size": 14, style: "fill:var(--jev)" }, svg, "✂");
 
     const ax = h("g", { class: "axis" }, svg);
-    for (const a of [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]) {
+    for (const a of [0.6, 0.7, 0.8, 0.9, 1]) {
       h("line", { class: "gridline", x1: m.l, x2: W - m.r, y1: y(a), y2: y(a) }, ax);
       h("text", { x: m.l - 8, y: y(a) + 4, "text-anchor": "end" }, ax, P(a, 0));
     }
@@ -250,7 +254,7 @@
     const pts = (s, lens) => lens.map((l) => row(s, l)).filter(Boolean);
     const lines = [
       ["subq", pts("subq", LENS), ""],
-      ["jev", pts("jev", SHARED), ""],
+      ["jev", pts("jev", LENS), ""],
       ["jev_chunked", [row("jev", 30000), ...pts("jev_chunked", LENS)], "6 5"],
     ];
     for (const [s, ps, dash] of lines) {
@@ -349,7 +353,7 @@
       const wrap = h("div", {}, box);
       const title = h("p", { class: "grid-title" }, wrap);
       h("span", { class: `c-${model}` }, title, model === "subq" ? "SubQ Snap" : "Jev");
-      if (model === "jev") h("span", { class: "muted small", style: "font-weight:400" }, title, `≥64K: ${T().r_chunked}`);
+      if (model === "jev") h("span", { class: "muted small", style: "font-weight:400" }, title, `360K: ${T().r_chunked}`);
       const g = h("div", { class: "heat" }, wrap);
       h("div", {}, g);
       LENS.forEach((l) => h("div", { class: "colh" }, g, K(l)));
@@ -395,10 +399,10 @@
     box.innerHTML = "";
     const set = data.calibration[calScope];
     const animate = [];
-    for (const [s, c] of Object.entries(set)) {
+    for (const [s, c] of Object.entries(set).filter(([k]) => k !== "jev_chunked")) {
       const wrap = h("div", {}, box);
       const t = h("h4", {}, wrap);
-      h("b", { class: `c-${s === "subq" ? "subq" : "jev"}` }, t, s === "subq" ? "SubQ Snap" : s === "jev" ? "Jev" : T().leg_jevc);
+      h("b", { class: `c-${s === "subq" ? "subq" : "jev"}` }, t, s === "subq" ? "SubQ Snap" : "Jev");
       h("span", {}, t, `${T().calib_err} ${num(c.ece, 3)}`);
       const W = Math.max(260, wrap.clientWidth || 400);
       const H = Math.min(W, 340);
@@ -451,7 +455,7 @@
     h("div", { class: "h c-jev" }, grid, "Jev");
     const bars = [];
     for (const l of LENS) {
-      h("div", { class: "mono" }, grid, K(l) + (l > 30000 ? ` · Jev ${T().r_chunked}` : ""));
+      h("div", { class: "mono" }, grid, K(l) + (l > JEV_WINDOW ? ` · Jev ${T().r_chunked}` : ""));
       for (const s of ["subq", longSeries(l)]) {
         const r = data.automation.by_length.find((x) => x.series === s && x.length === l);
         const d = h("div", { class: "bar-cell" }, grid);
@@ -595,9 +599,26 @@
     h("span", { class: "c-jev" }, head, "Jev");
     for (const l of [8000, 30000, 128000, 360000]) {
       const r = h("div", { class: "row" }, cost);
-      h("span", {}, r, K(l) + (l > 30000 ? ` (Jev ${T().r_chunked})` : ""));
+      h("span", {}, r, K(l) + (l > JEV_WINDOW ? ` (Jev ${T().r_chunked})` : ""));
       h("span", {}, r, "$" + num(lat("subq", l).usd_per_1k_decisions, 3));
       h("span", {}, r, "$" + num(lat(longSeries(l), l).usd_per_1k_decisions, 3));
+    }
+  }
+
+  // ---------- accuracy of each model version ----------
+  function renderVersions() {
+    const box = $("#versions");
+    box.innerHTML = "";
+    const head = h("div", { class: "row h" }, box);
+    for (const t of ["", T().v_short, "256K", "360K"]) h("span", {}, head, t);
+    for (const v of versions) {
+      const r = h("div", { class: "row" }, box);
+      const name = h("span", { class: `c-${v.model}` }, r, v.name + " ");
+      h("small", { class: "muted" }, name, new Date(v.date).toLocaleDateString(lang, { day: "numeric", month: "short" }));
+      for (const c of [v.short, v.k256, v.k360]) {
+        const cell = h("span", {}, r, P(c.acc));
+        if (c.chunked) h("small", {}, cell, T().r_chunked);
+      }
     }
   }
 
@@ -634,6 +655,7 @@
     renderAuto();
     renderRobust();
     renderRace(false);
+    renderVersions();
     renderTakeaways();
   }
   renderAll();

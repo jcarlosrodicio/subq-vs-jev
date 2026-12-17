@@ -13,7 +13,9 @@ import generate as g
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PRICE_PER_M_INPUT = {"jev": 0.042, "subq": 0.05}  # USD per 1M input tokens, public list prices on 2026-10-13
+# USD per 1M input tokens, public list prices on 2026-12-17. Jev 1.16 is at half price until 2026-12-31. SubQ's
+# release notes say $0.04, while its models page lists Snap 1.3 as free.
+PRICE_PER_M_INPUT = {"jev": 0.042, "subq": 0.04}
 FAMILIES = ["L1", "L2", "X1", "X2", "A1", "A2"]
 
 
@@ -153,9 +155,11 @@ def main():
         return {"bins": bins, "ece": round(ece, 4), "brier": round(brier, 4), "n": len(items),
                 "mean_conf": round(statistics.mean(i["conf"] for i in items), 4)}
 
-    # "shared": only the sizes both models read in one call, so the comparison is like for like.
+    # "shared" and "long": only sizes both models can read in one call, so the comparison is like for like.
+    long_whole = [l for l in g.LENGTHS if 30_000 < l <= 256_000]
     calibration = {"shared": {s: calib([i for i in graded if i["series"] == s and i["length"] in shared]) for s in ["subq", "jev"]},
-                   "long": {s: calib([i for i in graded if i["series"] == s and i["length"] not in shared]) for s in ["subq", "jev_chunked"]},
+                   "long": {s: calib([i for i in graded if i["series"] == s and i["length"] in long_whole]) for s in series
+                            if any(i["series"] == s and i["length"] in long_whole for i in graded)},
                    "all": {s: calib([i for i in graded if i["series"] == s]) for s in series}}
 
     def auto_threshold(items, max_err):

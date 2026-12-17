@@ -97,7 +97,21 @@ Con registros de 8K (entran los dos modelos), los mismos 10 registros:
 ## Segunda ejecución (2026-10-13), tras el anuncio de SubQ
 
 - **20 registros por tamaño** en lugar de 10, para que la métrica de automatización con un 5 % de error sea menos ruidosa. Los registros 0-9 son idénticos a los de la primera ejecución.
-- **SubQ admite como mucho 16 preguntas por petición** (el 10 de octubre aceptaba 36). Las 36 preguntas de robustez se envían en tres llamadas de 12 a los dos modelos. Las 40 llamadas rechazadas con el formato antiguo están en `results/raw/robust-36-questions-rejected.jsonl`.
+- **SubQ admite como mucho 16 preguntas por petición** (el 10 de octubre aceptaba 36). Las 36 preguntas de robustez se envían en tres llamadas de 12 a los dos modelos. Las 40 llamadas rechazadas con el formato antiguo están en `results/run-2026-10-13/robust-36-questions-rejected.jsonl`.
 - **Precio de SubQ:** 0.05 $ por millón de tokens de entrada (antes 0.09 $).
 - La ejecución del 10 de octubre se conserva en `results/run-2026-10-10/`. Con las mismas peticiones, SubQ dio respuestas distintas (solo el 11 % idénticas byte a byte) y bajó su acierto hasta 30K del 96.7 % al 94.4 %. Jev no cambió.
 - El ejecutor guarda por cada intento un `X-Request-ID` propio, la hora exacta de envío y los identificadores del servidor.
+
+## Versiones de Jev (2026-12-17): 1.14.0 y 1.16.0
+
+- La ejecución del 13 de octubre usó `jev-1.13.0`. Jev 1.14 salió al día siguiente y Jev 1.16, el 16 de diciembre. Se repiten todas las peticiones de Jev con `jev-1.14.0` y `jev-1.16.0`, con la versión fijada (`jev-latest` apunta a 1.14) y alternando cuál va primero.
+- **Contexto largo:** los registros de 64K a 256K también se envían enteros, con la cabecera `TypeSafe-Danger-Zone-Long-Context: true`, que sube el límite a 262K tokens. Los de 360K (335K tokens) siguen sin caber.
+- Ejecutor: `bench/run_jev_versions.py`. Comparación pareada (McNemar exacto, sin corregir que las 12 preguntas de un registro no son independientes): `bench/compare_jev_versions.py`. Datos: `results/jev-versions-2026-12-17/`.
+
+## Tercera ejecución (2026-12-17): SubQ Snap 1.3 y Jev 1.16
+
+- `subq-snap-preview` ya no está vigente; la versión actual es `subq-snap-1.3` (7 de diciembre). Se ejecuta completa contra `jev-1.16.0`, con las dos versiones fijadas y alternando el orden. Es la que muestra la web (`results/raw/`); la anterior pasa a `results/run-2026-10-13/`.
+- **Mismas peticiones que en octubre**, salvo la cabecera de contexto largo de Jev. SubQ ya admite 256 preguntas por petición, pero las de robustez siguen en tres llamadas de 12 para poder comparar.
+- **Calibración en registros largos:** se mide de 64K a 256K, los tamaños que los dos leen enteros. Antes incluía 360K y, en Jev, los trozos.
+- **Posición de la línea clave:** con Snap 1.3 sí importa en registros largos (98,3 %, 94,4 % y 92,9 % al 10, 50 y 90 % del registro).
+- **Precios:** 0,042 $ por millón en Jev (a mitad de precio hasta el 31 de diciembre) y 0,04 $ en SubQ según sus notas de versión; su página de modelos lo pone como gratis.

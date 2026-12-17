@@ -12,7 +12,8 @@ import generate as g
 from client import ask
 
 ROOT = Path(__file__).resolve().parents[1]
-JEV_LIMIT = 32_000  # Jev rejects requests above ~32.7K tokens (max_tokens_exceeded)
+JEV_LIMIT = 32_000  # Jev's default window per question; above it a request needs the opt-in header (up to 262K)
+JEV_LONG_CONTEXT = {"TypeSafe-Danger-Zone-Long-Context": "true"}
 CHUNK_TOKENS = 29_000
 
 
@@ -34,8 +35,8 @@ def tasks(case):
         for i, part in enumerate(chunks(case["state"])):
             yield "chunked", i, part, case["questions"]
     if case["length"] == g.ROBUSTNESS_LENGTH:
-        # SubQ caps a request at 16 questions (since 2026-10-13), so the 36 robustness questions go in
-        # three calls of 12 to both models.
+        # SubQ capped a request at 16 questions on 2026-10-13, so the 36 robustness questions go in three
+        # calls of 12 to both models. Kept so the requests stay the same across runs.
         items = list(g.robustness(case)[0].items())
         for k in range(0, len(items), 12):
             yield "robust", k // 12, case["state"], dict(items[k:k + 12])
@@ -70,7 +71,8 @@ def main():
                     for model in models:
                         if (case["id"], task, chunk, model) in done:
                             continue
-                        r = ask(model, state, questions)
+                        long_context = model == "jev" and task == "main" and length > JEV_LIMIT
+                        r = ask(model, state, questions, JEV_LONG_CONTEXT if long_context else None)
                         r.update(case=case["id"], length=length, log=log_idx, task=task, chunk=chunk, model=model,
                                  n_questions=len(questions), at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
                         f.write(json.dumps(r) + "\n")
