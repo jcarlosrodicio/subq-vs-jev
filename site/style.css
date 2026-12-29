@@ -68,6 +68,7 @@ h1 {
   font: 600 clamp(40px, 7vw, 76px)/1 var(--mono); letter-spacing: -0.03em; margin: 0 0 20px;
 }
 .lede { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.5; color: var(--ink-2); margin: 0; max-width: 640px; }
+.jump { margin: 16px 0 0; font: 500 15px var(--mono); }
 
 .paper {
   background: var(--sheet);
