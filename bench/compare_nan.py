@@ -3,6 +3,7 @@
 Usage: python bench/compare_nan.py
 SubQ and Jev come from the main run (results/raw, 17 December). nan's metrics come from analyze.py, which gets nan's
 answers in Jev's place, so in nan.results.json "jev" and "jev_chunked" mean nan (its prices there are not nan's).
+Also writes the site's table (site/data/nan.json).
 """
 import json
 import subprocess
@@ -83,6 +84,21 @@ def main():
         total += credits
         print(f"  {length // 1000}K: {credits / (g.LOGS_PER_LENGTH * 12) * 1000:.2f}")
     print(f"  all: {total:.0f} credits")
+
+    table = {}
+    for name, r, s in [("nan", res, "jev"), ("subq", site, "subq"), ("jev", site, "jev")]:
+        acc = {(b["series"], b["length"]): b["acc"] for b in r["by_length"]}
+        p50 = {(l["series"], l["length"]): l["p50"] for l in r["latency"]}
+        table[name] = {"short": r["head_to_head"][s]["overall"]["acc"], "a1": r["head_to_head"][s]["families"]["A1"]["acc"],
+                       "k64": acc[(s, 64_000)], "k128": acc[(s, 128_000)], "k256": acc[(s, 256_000)],
+                       "k360": acc.get((s, 360_000), acc.get((s + "_chunked", 360_000))), "k360_chunked": (s, 360_000) not in acc,
+                       "ece": r["calibration"]["shared"][s]["ece"], "shuffle": r["robustness"][s]["option_shuffle_flip_rate"],
+                       "identical": r["robustness"][s]["repeat_identical_rate"], "same": r["robustness"][s]["repeat_same_answer_rate"],
+                       "p50_8k": p50[(s, 8_000)], "p50_256k": p50[(s, 256_000)]}
+    short = [c for c, _, l in best["nan systemone"].values() if l <= 30_000]
+    table["nan"]["short_systemone"] = round(sum(short) / len(short), 6)
+    table["date"] = max(r["at"] for r in nan_rows)
+    (ROOT / "site/data/nan.json").write_text(json.dumps(table, indent=1))
 
 
 if __name__ == "__main__":

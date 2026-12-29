@@ -1,5 +1,5 @@
 (async function () {
-  const [data, versions] = await Promise.all(["results", "versions"].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  const [data, versions, nan] = await Promise.all(["results", "versions", "nan"].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
   const LENS = data.meta.lengths;
   const JEV_WINDOW = 262144; // with the opt-in long-context header
   const COLOR = { subq: "var(--subq)", jev: "var(--jev)", jev_chunked: "var(--jev)" };
@@ -79,6 +79,9 @@
       n: rb.jev.option_shuffle_n,
       date: new Date(data.meta.first_call).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" }),
       versions: Object.values(data.meta.model_versions).flat().join(", "),
+      nandate: new Date(nan.date).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" }),
+      nanshort: pct(nan.nan.short), nansys: pct(nan.nan.short_systemone), nana1: pct(nan.nan.a1), nan256: pct(nan.nan.k256),
+      nanmixed: pct(1 - nan.nan.same, 0),
       subqshort: pct(data.head_to_head.subq.overall.acc),
       jevshort: pct(data.head_to_head.jev.overall.acc),
       s30: pct(row("subq", 30000).acc),
@@ -623,6 +626,27 @@
   }
 
   // ---------- takeaways ----------
+  function renderNan() {
+    const box = $("#nan");
+    box.innerHTML = "";
+    const models = ["nan", "subq", "jev"];
+    const head = h("div", { class: "row h" }, box);
+    for (const t of ["", "nan", "SubQ", "Jev"]) h("span", {}, head, t);
+    const secs = (x) => `${num(x, 2)} s`;
+    for (const [key, label, show] of [
+      ["short", T().r_short, P], ["k64", T().n_64, P], ["k128", T().n_128, P], ["k256", T().r_256, P], ["k360", T().r_long, P],
+      ["a1", T().n_a1, P], ["ece", T().r_calib, (x) => num(x, 3)], ["shuffle", T().n_shuffle, P], ["identical", T().r_repeat, P],
+      ["p50_8k", T().r_latency, secs], ["p50_256k", T().n_lat256, secs],
+    ]) {
+      const r = h("div", { class: "row" }, box);
+      h("span", {}, r, label);
+      for (const m of models) {
+        const cell = h("span", {}, r, show(nan[m][key]));
+        if (key === "k360" && nan[m].k360_chunked) h("small", {}, cell, T().r_chunked);
+      }
+    }
+  }
+
   function renderTakeaways() {
     const box = $("#takeaways");
     box.innerHTML = "";
@@ -656,6 +680,7 @@
     renderRobust();
     renderRace(false);
     renderVersions();
+    renderNan();
     renderTakeaways();
   }
   renderAll();
