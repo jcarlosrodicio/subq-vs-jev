@@ -23,9 +23,9 @@ def server_ids(headers):
     return {h: headers[h] for h in SERVER_ID_HEADERS if headers and headers.get(h)}
 
 
-def ask(model, state, questions, extra_headers=None):
+def ask(model, state, questions, extra_headers=None, encode=lambda state, questions: {"state": state, "questions": questions}):
     m = MODELS[model]
-    body = json.dumps({"model": m["model"], "state": state, "questions": questions}).encode()
+    body = json.dumps({"model": m["model"], **encode(state, questions)}).encode()
     calls = []  # one entry per attempt, so retried requests stay traceable too
     for attempt in range(1, 5):
         rid = str(uuid.uuid4())
