@@ -684,6 +684,8 @@
     renderTakeaways();
   }
   renderAll();
+  // The sections are empty until now, so the browser could not scroll to a linked one on load.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
   let rt;
   let lastW = innerWidth;
