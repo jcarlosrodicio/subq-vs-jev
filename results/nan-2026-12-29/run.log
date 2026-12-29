@@ -1,0 +1,597 @@
+002K-00 main        decisions   1.27s 33848 tok, 16896 cached
+002K-00 main        systemone   0.95s 33666 tok, 0 cached
+002K-01 main        systemone   0.57s 35886 tok, 0 cached
+002K-01 main        decisions   0.63s 35948 tok, 33792 cached
+002K-02 main        decisions   1.27s 34196 tok, 16896 cached
+002K-02 main        systemone   1.05s 34110 tok, 0 cached
+002K-03 main        systemone   0.56s 35418 tok, 0 cached
+002K-03 main        decisions   0.54s 35480 tok, 33792 cached
+002K-04 main        decisions   1.16s 33920 tok, 16896 cached
+002K-04 main        systemone   1.15s 33834 tok, 0 cached
+002K-05 main        systemone   0.54s 34926 tok, 0 cached
+002K-05 main        decisions   0.55s 35012 tok, 33792 cached
+002K-06 main        decisions   1.29s 34220 tok, 16896 cached
+002K-06 main        systemone   0.97s 34134 tok, 0 cached
+002K-07 main        systemone   0.79s 35442 tok, 0 cached
+002K-07 main        decisions   0.60s 35576 tok, 33792 cached
+002K-08 main        decisions   1.00s 34196 tok, 16896 cached
+002K-08 main        systemone   1.10s 34086 tok, 0 cached
+002K-09 main        systemone   0.87s 35754 tok, 0 cached
+002K-09 main        decisions   0.58s 35888 tok, 33792 cached
+002K-10 main        decisions   1.01s 33896 tok, 16896 cached
+002K-10 main        systemone   1.09s 33786 tok, 0 cached
+002K-11 main        systemone   0.55s 35346 tok, 0 cached
+002K-11 main        decisions   0.53s 35456 tok, 33792 cached
+002K-12 main        decisions   1.09s 34388 tok, 16896 cached
+002K-12 main        systemone   1.82s 34302 tok, 0 cached
+002K-13 main        systemone   0.59s 35070 tok, 0 cached
+002K-13 main        decisions   0.63s 35132 tok, 33792 cached
+002K-14 main        decisions   0.59s 34712 tok, 33792 cached
+002K-14 main        systemone   0.62s 34626 tok, 0 cached
+002K-15 main        systemone   0.51s 35490 tok, 0 cached
+002K-15 main        decisions   0.71s 35624 tok, 33792 cached
+002K-16 main        decisions   0.57s 34724 tok, 33792 cached
+002K-16 main        systemone   0.52s 34614 tok, 0 cached
+002K-17 main        systemone   0.53s 35346 tok, 0 cached
+002K-17 main        decisions   0.53s 35456 tok, 33792 cached
+002K-18 main        decisions   1.24s 34292 tok, 16896 cached
+002K-18 main        systemone   0.97s 34182 tok, 0 cached
+002K-19 main        systemone   0.76s 36234 tok, 0 cached
+002K-19 main        decisions   0.72s 36392 tok, 33792 cached
+008K-00 main        decisions   1.24s 98240 tok, 84480 cached
+008K-00 main        systemone   1.31s 98154 tok, 0 cached
+008K-00 robust    0 decisions   1.72s 99254 tok, 84480 cached
+008K-00 robust    1 decisions   1.10s 97244 tok, 84480 cached
+008K-00 robust    2 decisions   1.19s 97526 tok, 84480 cached
+008K-00 repeat1     decisions   1.42s 98264 tok, 84480 cached
+008K-00 repeat2     decisions   1.52s 98264 tok, 84480 cached
+008K-01 main        decisions   1.10s 96992 tok, 84480 cached
+008K-01 main        systemone   1.13s 96834 tok, 0 cached
+008K-01 robust    0 decisions   2.17s 97958 tok, 84480 cached
+008K-01 robust    1 decisions   1.35s 95996 tok, 84480 cached
+008K-01 robust    2 decisions   1.20s 96182 tok, 84480 cached
+008K-01 repeat1     decisions   1.29s 96968 tok, 84480 cached
+008K-01 repeat2     decisions   1.16s 96968 tok, 84480 cached
+008K-02 main        decisions   1.35s 97052 tok, 84480 cached
+008K-02 main        systemone   1.42s 97014 tok, 0 cached
+008K-02 robust    0 decisions   1.40s 98090 tok, 84480 cached
+008K-02 robust    1 decisions   1.45s 96128 tok, 84480 cached
+008K-02 robust    2 decisions   1.10s 96362 tok, 84480 cached
+008K-02 repeat1     decisions   1.43s 97100 tok, 84480 cached
+008K-02 repeat2     decisions   1.95s 97100 tok, 84480 cached
+008K-03 main        decisions   1.35s 96560 tok, 84480 cached
+008K-03 main        systemone   1.70s 96426 tok, 0 cached
+008K-03 robust    0 decisions   1.67s 97574 tok, 84480 cached
+008K-03 robust    1 decisions   1.12s 95564 tok, 84480 cached
+008K-03 robust    2 decisions   1.06s 95798 tok, 84480 cached
+008K-03 repeat1     decisions   1.24s 96536 tok, 84480 cached
+008K-03 repeat2     decisions   1.29s 96512 tok, 84480 cached
+008K-04 main        decisions   1.20s 98768 tok, 84480 cached
+008K-04 main        systemone   2.85s 98682 tok, 0 cached
+008K-04 robust    0 decisions   1.27s 99758 tok, 84480 cached
+008K-04 robust    1 decisions   1.14s 97772 tok, 84480 cached
+008K-04 robust    2 decisions   1.26s 98006 tok, 84480 cached
+008K-04 repeat1     decisions   1.22s 98792 tok, 84480 cached
+008K-04 repeat2     decisions   1.10s 98720 tok, 84480 cached
+008K-05 main        decisions   6.68s 96656 tok, 84480 cached
+008K-05 main        systemone   1.15s 96546 tok, 0 cached
+008K-05 robust    0 decisions   1.52s 97670 tok, 84480 cached
+008K-05 robust    1 decisions   1.15s 95636 tok, 84480 cached
+008K-05 robust    2 decisions   1.08s 95918 tok, 84480 cached
+008K-05 repeat1     decisions   1.16s 96704 tok, 84480 cached
+008K-05 repeat2     decisions   1.16s 96632 tok, 84480 cached
+008K-06 main        decisions   1.37s 97100 tok, 84480 cached
+008K-06 main        systemone   1.17s 96966 tok, 0 cached
+008K-06 robust    0 decisions   3.20s 98090 tok, 84480 cached
+008K-06 robust    1 decisions   2.04s 96128 tok, 84480 cached
+008K-06 robust    2 decisions   1.11s 96362 tok, 84480 cached
+008K-06 repeat1     decisions   1.35s 97124 tok, 84480 cached
+008K-06 repeat2     decisions   1.13s 97124 tok, 84480 cached
+008K-07 main        decisions   1.12s 96020 tok, 84480 cached
+008K-07 main        systemone   1.00s 95934 tok, 0 cached
+008K-07 robust    0 decisions   1.63s 97058 tok, 84480 cached
+008K-07 robust    1 decisions   1.13s 95072 tok, 84480 cached
+008K-07 robust    2 decisions   1.05s 95282 tok, 84480 cached
+008K-07 repeat1     decisions   1.14s 96044 tok, 84480 cached
+008K-07 repeat2     decisions   1.08s 96044 tok, 84480 cached
+008K-08 main        decisions   1.08s 96824 tok, 84480 cached
+008K-08 main        systemone   1.26s 96714 tok, 0 cached
+008K-08 robust    0 decisions   1.36s 97790 tok, 84480 cached
+008K-08 robust    1 decisions   1.18s 95852 tok, 84480 cached
+008K-08 robust    2 decisions   1.11s 96086 tok, 84480 cached
+008K-08 repeat1     decisions   1.18s 96872 tok, 84480 cached
+008K-08 repeat2     decisions   1.06s 96872 tok, 84480 cached
+008K-09 main        decisions   1.29s 95876 tok, 84480 cached
+008K-09 main        systemone   1.92s 95790 tok, 0 cached
+008K-09 robust    0 decisions   1.06s 96818 tok, 84480 cached
+008K-09 robust    1 decisions   1.00s 94880 tok, 84480 cached
+008K-09 robust    2 decisions   1.41s 95138 tok, 84480 cached
+008K-09 repeat1     decisions   1.25s 95852 tok, 84480 cached
+008K-09 repeat2     decisions   1.19s 95876 tok, 84480 cached
+008K-10 main        decisions   1.32s 98540 tok, 84480 cached
+008K-10 main        systemone   1.15s 98478 tok, 0 cached
+008K-10 robust    0 decisions   1.32s 99578 tok, 84480 cached
+008K-10 robust    1 decisions   1.10s 97592 tok, 84480 cached
+008K-10 robust    2 decisions   1.40s 97826 tok, 84480 cached
+008K-10 repeat1     decisions   1.32s 98540 tok, 84480 cached
+008K-10 repeat2     decisions   1.24s 98516 tok, 84480 cached
+008K-11 main        decisions   1.28s 97232 tok, 84480 cached
+008K-11 main        systemone   1.09s 97122 tok, 0 cached
+008K-11 robust    0 decisions   1.63s 98222 tok, 84480 cached
+008K-11 robust    1 decisions   1.21s 96260 tok, 84480 cached
+008K-11 robust    2 decisions   1.35s 96470 tok, 84480 cached
+008K-11 repeat1     decisions   1.64s 97184 tok, 84480 cached
+008K-11 repeat2     decisions   1.58s 97256 tok, 84480 cached
+008K-12 main        decisions   1.28s 97748 tok, 84480 cached
+008K-12 main        systemone   1.33s 97662 tok, 0 cached
+008K-12 robust    0 decisions   2.95s 98786 tok, 84480 cached
+008K-12 robust    1 decisions   1.65s 96752 tok, 84480 cached
+008K-12 robust    2 decisions   1.14s 97010 tok, 84480 cached
+008K-12 repeat1     decisions   1.23s 97796 tok, 84480 cached
+008K-12 repeat2     decisions   1.18s 97796 tok, 84480 cached
+008K-13 main        decisions   1.28s 97412 tok, 84480 cached
+008K-13 main        systemone   1.24s 97254 tok, 0 cached
+008K-13 robust    0 decisions   1.64s 98378 tok, 84480 cached
+008K-13 robust    1 decisions   1.07s 96392 tok, 84480 cached
+008K-13 robust    2 decisions   1.11s 96626 tok, 84480 cached
+008K-13 repeat1     decisions   1.09s 97412 tok, 84480 cached
+008K-13 repeat2     decisions   1.23s 97412 tok, 84480 cached
+008K-14 main        decisions   1.27s 98012 tok, 84480 cached
+008K-14 main        systemone   1.12s 97902 tok, 0 cached
+008K-14 robust    0 decisions   1.18s 98978 tok, 84480 cached
+008K-14 robust    1 decisions   1.27s 97064 tok, 84480 cached
+008K-14 robust    2 decisions   1.19s 97250 tok, 84480 cached
+008K-14 repeat1     decisions   1.09s 98060 tok, 84480 cached
+008K-14 repeat2     decisions   1.22s 98060 tok, 84480 cached
+008K-15 main        decisions   1.13s 96812 tok, 84480 cached
+008K-15 main        systemone   1.28s 96726 tok, 0 cached
+008K-15 robust    0 decisions   1.24s 97826 tok, 84480 cached
+008K-15 robust    1 decisions   1.25s 95792 tok, 84480 cached
+008K-15 robust    2 decisions   1.38s 96050 tok, 84480 cached
+008K-15 repeat1     decisions   1.45s 96860 tok, 84480 cached
+008K-15 repeat2     decisions   1.26s 96812 tok, 84480 cached
+008K-16 main        decisions   1.30s 96368 tok, 84480 cached
+008K-16 main        systemone   1.32s 96234 tok, 0 cached
+008K-16 robust    0 decisions   1.18s 97358 tok, 84480 cached
+008K-16 robust    1 decisions   0.99s 95348 tok, 84480 cached
+008K-16 robust    2 decisions   1.34s 95558 tok, 84480 cached
+008K-16 repeat1     decisions   1.86s 96368 tok, 84480 cached
+008K-16 repeat2     decisions   1.08s 96344 tok, 84480 cached
+008K-17 main        decisions   1.18s 97568 tok, 84480 cached
+008K-17 main        systemone   1.24s 97458 tok, 0 cached
+008K-17 robust    0 decisions   1.33s 98510 tok, 84480 cached
+008K-17 robust    1 decisions   1.30s 96572 tok, 84480 cached
+008K-17 robust    2 decisions   1.25s 96806 tok, 84480 cached
+008K-17 repeat1     decisions   1.73s 97544 tok, 84480 cached
+008K-17 repeat2     decisions   1.25s 97520 tok, 84480 cached
+008K-18 main        decisions   1.37s 96644 tok, 84480 cached
+008K-18 main        systemone   1.80s 96486 tok, 0 cached
+008K-18 robust    0 decisions   1.30s 97586 tok, 84480 cached
+008K-18 robust    1 decisions   1.89s 95600 tok, 84480 cached
+008K-18 robust    2 decisions   1.19s 95930 tok, 84480 cached
+008K-18 repeat1     decisions   1.15s 96692 tok, 84480 cached
+008K-18 repeat2     decisions   1.12s 96668 tok, 84480 cached
+008K-19 main        decisions   1.17s 96992 tok, 84480 cached
+008K-19 main        systemone   1.27s 96786 tok, 0 cached
+008K-19 robust    0 decisions   1.18s 97958 tok, 84480 cached
+008K-19 robust    1 decisions   1.16s 95996 tok, 84480 cached
+008K-19 robust    2 decisions   1.29s 96230 tok, 84480 cached
+008K-19 repeat1     decisions   1.49s 96992 tok, 84480 cached
+008K-19 repeat2     decisions   1.20s 96896 tok, 84480 cached
+016K-00 main        decisions   1.57s 185864 tok, 168960 cached
+016K-00 main        systemone   1.89s 185754 tok, 0 cached
+016K-01 main        systemone   1.75s 186042 tok, 0 cached
+016K-01 main        decisions   1.74s 186152 tok, 168960 cached
+016K-02 main        decisions   1.07s 187424 tok, 185856 cached
+016K-02 main        systemone   1.10s 187338 tok, 0 cached
+016K-03 main        systemone   1.37s 187122 tok, 0 cached
+016K-03 main        decisions   1.23s 187184 tok, 185856 cached
+016K-04 main        decisions   1.58s 185612 tok, 168960 cached
+016K-04 main        systemone   1.71s 185454 tok, 0 cached
+016K-05 main        systemone   1.60s 186210 tok, 0 cached
+016K-05 main        decisions   2.23s 186344 tok, 168960 cached
+016K-06 main        decisions   2.09s 185996 tok, 168960 cached
+016K-06 main        systemone   1.80s 185862 tok, 0 cached
+016K-07 main        systemone   1.81s 185070 tok, 0 cached
+016K-07 main        decisions   1.59s 185228 tok, 168960 cached
+016K-08 main        decisions   2.38s 186260 tok, 168960 cached
+016K-08 main        systemone   1.74s 186078 tok, 0 cached
+016K-09 main        systemone   1.48s 184206 tok, 0 cached
+016K-09 main        decisions   1.79s 184268 tok, 168960 cached
+016K-10 main        decisions   1.82s 186056 tok, 168960 cached
+016K-10 main        systemone   1.58s 185970 tok, 0 cached
+016K-11 main        systemone   1.73s 186486 tok, 0 cached
+016K-11 main        decisions   1.61s 186548 tok, 168960 cached
+016K-12 main        decisions   1.85s 184880 tok, 168960 cached
+016K-12 main        systemone   1.65s 184746 tok, 0 cached
+016K-13 main        systemone   2.11s 184962 tok, 0 cached
+016K-13 main        decisions   1.66s 185120 tok, 168960 cached
+016K-14 main        decisions   2.68s 186716 tok, 185856 cached
+016K-14 main        systemone   1.63s 186630 tok, 0 cached
+016K-15 main        systemone   1.64s 186042 tok, 0 cached
+016K-15 main        decisions   2.11s 186176 tok, 168960 cached
+016K-16 main        decisions   1.71s 185864 tok, 168960 cached
+016K-16 main        systemone   1.84s 185754 tok, 0 cached
+016K-17 main        systemone   1.62s 185934 tok, 0 cached
+016K-17 main        decisions   1.95s 186044 tok, 168960 cached
+016K-18 main        decisions   1.53s 185024 tok, 168960 cached
+016K-18 main        systemone   1.52s 184914 tok, 0 cached
+016K-19 main        systemone   1.88s 185790 tok, 0 cached
+016K-19 main        decisions   5.61s 185948 tok, 168960 cached
+030K-00 main        decisions   1.98s 341216 tok, 337920 cached
+030K-00 main        systemone   2.19s 341130 tok, 0 cached
+030K-01 main        systemone   2.20s 342114 tok, 0 cached
+030K-01 main        decisions   1.83s 342152 tok, 337920 cached
+030K-02 main        decisions   2.12s 342080 tok, 337920 cached
+030K-02 main        systemone   1.80s 341874 tok, 0 cached
+030K-03 main        systemone   1.80s 343998 tok, 0 cached
+030K-03 main        decisions   2.31s 344156 tok, 337920 cached
+030K-04 main        decisions   1.92s 341984 tok, 337920 cached
+030K-04 main        systemone   2.05s 341874 tok, 0 cached
+030K-05 main        systemone   1.98s 343110 tok, 0 cached
+030K-05 main        decisions   1.88s 343196 tok, 337920 cached
+030K-06 main        decisions   1.79s 341756 tok, 337920 cached
+030K-06 main        systemone   1.77s 341598 tok, 0 cached
+030K-07 main        systemone   1.87s 342102 tok, 0 cached
+030K-07 main        decisions   2.11s 342212 tok, 337920 cached
+030K-08 main        decisions   2.04s 343280 tok, 337920 cached
+030K-08 main        systemone   1.87s 343170 tok, 0 cached
+030K-09 main        systemone   2.01s 342834 tok, 0 cached
+030K-09 main        decisions   1.97s 342944 tok, 337920 cached
+030K-10 main        decisions   1.99s 342812 tok, 337920 cached
+030K-10 main        systemone   1.77s 342726 tok, 0 cached
+030K-11 main        systemone   1.98s 340602 tok, 0 cached
+030K-11 main        decisions   2.44s 340736 tok, 337920 cached
+030K-12 main        decisions   1.88s 341576 tok, 337920 cached
+030K-12 main        systemone   1.96s 341466 tok, 0 cached
+030K-13 main        systemone   1.84s 341706 tok, 0 cached
+030K-13 main        decisions   1.94s 341840 tok, 337920 cached
+030K-14 main        decisions   2.02s 341660 tok, 337920 cached
+030K-14 main        systemone   1.87s 341598 tok, 0 cached
+030K-15 main        systemone   1.73s 342726 tok, 0 cached
+030K-15 main        decisions   2.00s 342836 tok, 337920 cached
+030K-16 main        decisions   1.95s 344072 tok, 337920 cached
+030K-16 main        systemone   2.51s 344010 tok, 0 cached
+030K-17 main        systemone   2.09s 342282 tok, 0 cached
+030K-17 main        decisions   1.91s 342416 tok, 337920 cached
+030K-18 main        decisions   1.72s 342020 tok, 337920 cached
+030K-18 main        systemone   1.94s 341958 tok, 0 cached
+030K-19 main        systemone   1.83s 342918 tok, 0 cached
+030K-19 main        decisions   1.82s 343028 tok, 337920 cached
+064K-00 main        decisions   3.46s 720092 tok, 709632 cached
+064K-01 main        decisions   3.47s 719948 tok, 709632 cached
+064K-02 main        decisions   3.60s 721580 tok, 709632 cached
+064K-03 main        decisions   3.88s 721280 tok, 709632 cached
+064K-04 main        decisions   3.93s 720152 tok, 709632 cached
+064K-05 main        decisions   4.08s 720776 tok, 709632 cached
+064K-06 main        decisions   3.75s 720404 tok, 709632 cached
+064K-07 main        decisions   3.97s 720956 tok, 709632 cached
+064K-08 main        decisions   3.92s 722360 tok, 709632 cached
+064K-09 main        decisions   3.70s 720200 tok, 709632 cached
+064K-10 main        decisions   3.35s 721604 tok, 709632 cached
+064K-11 main        decisions   4.38s 720596 tok, 709632 cached
+064K-12 main        decisions   3.82s 719960 tok, 709632 cached
+064K-13 main        decisions   3.92s 720944 tok, 709632 cached
+064K-14 main        decisions   3.63s 721868 tok, 709632 cached
+064K-15 main        decisions   3.72s 722036 tok, 709632 cached
+064K-16 main        decisions   3.33s 720188 tok, 709632 cached
+064K-17 main        decisions   3.53s 719552 tok, 709632 cached
+064K-18 main        decisions   3.74s 720080 tok, 709632 cached
+064K-19 main        decisions   5.01s 720116 tok, 709632 cached
+128K-00 main        decisions   6.94s 1431212 tok, 1419264 cached
+128K-01 main        decisions   6.65s 1431896 tok, 1419264 cached
+128K-02 main        decisions   6.23s 1432724 tok, 1419264 cached
+128K-03 main        decisions   6.74s 1430612 tok, 1419264 cached
+128K-04 main        decisions   6.81s 1435256 tok, 1419264 cached
+128K-05 main        decisions   6.27s 1432184 tok, 1419264 cached
+128K-06 main        decisions   6.38s 1432196 tok, 1419264 cached
+128K-07 main        decisions   7.27s 1432568 tok, 1419264 cached
+128K-08 main        decisions   6.41s 1433972 tok, 1419264 cached
+128K-09 main        decisions   6.51s 1431992 tok, 1419264 cached
+128K-10 main        decisions   9.24s 1435316 tok, 1419264 cached
+128K-11 main        decisions   7.01s 1436000 tok, 1419264 cached
+128K-12 main        decisions  13.91s 1433060 tok, 1419264 cached
+128K-13 main        decisions   6.65s 1434800 tok, 1419264 cached
+128K-14 main        decisions  11.39s 1433312 tok, 1419264 cached
+128K-15 main        decisions  15.09s 1430900 tok, 1419264 cached
+128K-16 main        decisions   6.28s 1432064 tok, 1419264 cached
+128K-17 main        decisions  10.36s 1432976 tok, 1419264 cached
+128K-18 main        decisions   8.08s 1431644 tok, 1419264 cached
+128K-19 main        decisions   6.82s 1435292 tok, 1419264 cached
+256K-04 main        decisions  13.17s 2855228 tok, 2838528 cached
+256K-05 main        decisions  12.52s 2852720 tok, 2838528 cached
+256K-06 main        decisions  16.03s 2852084 tok, 2838528 cached
+256K-07 main        decisions  12.34s 2853632 tok, 2838528 cached
+256K-08 main        decisions  12.27s 2854724 tok, 2838528 cached
+256K-09 main        decisions  12.78s 2854124 tok, 2838528 cached
+256K-10 main        decisions  13.79s 2860124 tok, 2855424 cached
+256K-11 main        decisions  12.97s 2856140 tok, 2838528 cached
+256K-12 main        decisions  11.99s 2859140 tok, 2855424 cached
+256K-13 main        decisions  13.62s 2852120 tok, 2838528 cached
+256K-14 main        decisions  11.27s 2856416 tok, 2855424 cached
+256K-15 main        decisions  11.97s 2856296 tok, 2855424 cached
+256K-16 main        decisions  13.00s 2865428 tok, 2855424 cached
+256K-17 main        decisions  12.33s 2857580 tok, 2855424 cached
+256K-18 main        decisions  13.06s 2866100 tok, 2855424 cached
+256K-19 main        decisions  12.83s 2857868 tok, 2855424 cached
+360K-00 main        decisions   0.89s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334774 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334774)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-01 main        decisions   0.90s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335316 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335316)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-02 main        decisions   0.78s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334381 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334381)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-03 main        decisions   0.64s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335291 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335291)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-04 main        decisions   0.75s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334802 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334802)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-05 main        decisions   0.70s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334596 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334596)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-06 main        decisions   0.69s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334234 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334234)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-07 main        decisions   0.78s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334556 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334556)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-08 main        decisions   0.91s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335119 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335119)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-09 main        decisions   0.56s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334249 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334249)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-10 main        decisions   0.60s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334573 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334573)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-11 main        decisions   0.78s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335566 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335566)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-12 main        decisions   0.84s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335101 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335101)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-13 main        decisions   0.52s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334084 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334084)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-14 main        decisions   0.71s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334957 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334957)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-15 main        decisions   0.72s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334469 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334469)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-16 main        decisions   0.59s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334339 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334339)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-17 main        decisions   0.68s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334539 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334539)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-18 main        decisions   0.74s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 334341 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=334341)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-19 main        decisions   0.72s ERROR {'status': 400, 'body': '{"error":{"code":null,"message":"This model\'s maximum context length is 262144 tokens. However, your prompt contains 335139 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=335139)","param":"input_tokens","type":"invalid_request_error"}}'}
+360K-00 chunked   0 decisions   2.06s 330968 tok, 321024 cached
+360K-00 chunked   1 decisions   3.22s 330956 tok, 321024 cached
+360K-00 chunked   2 decisions   3.42s 332240 tok, 321024 cached
+360K-00 chunked   3 decisions   2.05s 330716 tok, 321024 cached
+360K-00 chunked   4 decisions   4.57s 329384 tok, 321024 cached
+360K-00 chunked   5 decisions   5.20s 331772 tok, 321024 cached
+360K-00 chunked   6 decisions   2.02s 330392 tok, 321024 cached
+360K-00 chunked   7 decisions   2.22s 331724 tok, 321024 cached
+360K-00 chunked   8 decisions   3.81s 330044 tok, 321024 cached
+360K-00 chunked   9 decisions   2.02s 332060 tok, 321024 cached
+360K-00 chunked  10 decisions   2.61s 331184 tok, 321024 cached
+360K-00 chunked  11 decisions   2.68s 331208 tok, 321024 cached
+360K-00 chunked  12 decisions   3.17s 144596 tok, 135168 cached
+360K-01 chunked   0 decisions   3.21s 329504 tok, 321024 cached
+360K-01 chunked   1 decisions   3.20s 331052 tok, 321024 cached
+360K-01 chunked   2 decisions   2.25s 333296 tok, 321024 cached
+360K-01 chunked   3 decisions   5.45s 331856 tok, 321024 cached
+360K-01 chunked   4 decisions   1.94s 331904 tok, 321024 cached
+360K-01 chunked   5 decisions   4.23s 333140 tok, 321024 cached
+360K-01 chunked   6 decisions   2.07s 332144 tok, 321024 cached
+360K-01 chunked   7 decisions   2.10s 332396 tok, 321024 cached
+360K-01 chunked   8 decisions   1.87s 332060 tok, 321024 cached
+360K-01 chunked   9 decisions   1.99s 331088 tok, 321024 cached
+360K-01 chunked  10 decisions   3.11s 331100 tok, 321024 cached
+360K-01 chunked  11 decisions   3.18s 329960 tok, 321024 cached
+360K-01 chunked  12 decisions   1.71s 144296 tok, 135168 cached
+360K-02 chunked   0 decisions   3.42s 331028 tok, 321024 cached
+360K-02 chunked   1 decisions   3.59s 331928 tok, 321024 cached
+360K-02 chunked   2 decisions   3.17s 330848 tok, 321024 cached
+360K-02 chunked   3 decisions   3.76s 331388 tok, 321024 cached
+360K-02 chunked   4 decisions   2.17s 328964 tok, 321024 cached
+360K-02 chunked   5 decisions   2.32s 330068 tok, 321024 cached
+360K-02 chunked   6 decisions   2.14s 331172 tok, 321024 cached
+360K-02 chunked   7 decisions   3.19s 331568 tok, 321024 cached
+360K-02 chunked   8 decisions   1.99s 329960 tok, 321024 cached
+360K-02 chunked   9 decisions   2.72s 330464 tok, 321024 cached
+360K-02 chunked  10 decisions   2.54s 331520 tok, 321024 cached
+360K-02 chunked  11 decisions   2.23s 330140 tok, 321024 cached
+360K-02 chunked  12 decisions   1.69s 143408 tok, 135168 cached
+360K-03 chunked   0 decisions   2.25s 330272 tok, 321024 cached
+360K-03 chunked   1 decisions   4.14s 331520 tok, 321024 cached
+360K-03 chunked   2 decisions   4.51s 331484 tok, 321024 cached
+360K-03 chunked   3 decisions   3.89s 330920 tok, 321024 cached
+360K-03 chunked   4 decisions   2.04s 332612 tok, 321024 cached
+360K-03 chunked   5 decisions   5.27s 332072 tok, 321024 cached
+360K-03 chunked   6 decisions   5.29s 331688 tok, 321024 cached
+360K-03 chunked   7 decisions   2.04s 331964 tok, 321024 cached
+360K-03 chunked   8 decisions   1.88s 330692 tok, 321024 cached
+360K-03 chunked   9 decisions   2.03s 331952 tok, 321024 cached
+360K-03 chunked  10 decisions   2.00s 332084 tok, 321024 cached
+360K-03 chunked  11 decisions   3.15s 330692 tok, 321024 cached
+360K-03 chunked  12 decisions   2.09s 145544 tok, 135168 cached
+360K-04 chunked   0 decisions   1.94s 330104 tok, 321024 cached
+360K-04 chunked   1 decisions   3.45s 330596 tok, 321024 cached
+360K-04 chunked   2 decisions   2.54s 331196 tok, 321024 cached
+360K-04 chunked   3 decisions   2.67s 330476 tok, 321024 cached
+360K-04 chunked   4 decisions   2.49s 333368 tok, 321024 cached
+360K-04 chunked   5 decisions   3.93s 330488 tok, 321024 cached
+360K-04 chunked   6 decisions   4.10s 332156 tok, 321024 cached
+360K-04 chunked   7 decisions   1.97s 330560 tok, 321024 cached
+360K-04 chunked   8 decisions   4.10s 331316 tok, 321024 cached
+360K-04 chunked   9 decisions   1.86s 330248 tok, 321024 cached
+360K-04 chunked  10 decisions   1.96s 332504 tok, 321024 cached
+360K-04 chunked  11 decisions   2.85s 331040 tok, 321024 cached
+360K-04 chunked  12 decisions   2.68s 143600 tok, 135168 cached
+360K-05 chunked   0 decisions   1.93s 329720 tok, 321024 cached
+360K-05 chunked   1 decisions   1.84s 331076 tok, 321024 cached
+360K-05 chunked   2 decisions   2.10s 331496 tok, 321024 cached
+360K-05 chunked   3 decisions   3.76s 331520 tok, 321024 cached
+360K-05 chunked   4 decisions   1.94s 331532 tok, 321024 cached
+360K-05 chunked   5 decisions   3.92s 331340 tok, 321024 cached
+360K-05 chunked   6 decisions   1.98s 330908 tok, 321024 cached
+360K-05 chunked   7 decisions   1.84s 331052 tok, 321024 cached
+360K-05 chunked   8 decisions   1.96s 329540 tok, 321024 cached
+360K-05 chunked   9 decisions   1.90s 330560 tok, 321024 cached
+360K-05 chunked  10 decisions   3.29s 331496 tok, 321024 cached
+360K-05 chunked  11 decisions   3.47s 330764 tok, 321024 cached
+360K-05 chunked  12 decisions   1.17s 144152 tok, 135168 cached
+360K-06 chunked   0 decisions   2.12s 329972 tok, 321024 cached
+360K-06 chunked   1 decisions   1.91s 329660 tok, 321024 cached
+360K-06 chunked   2 decisions   4.48s 331556 tok, 321024 cached
+360K-06 chunked   3 decisions   2.08s 330884 tok, 321024 cached
+360K-06 chunked   4 decisions   5.65s 330332 tok, 321024 cached
+360K-06 chunked   5 decisions   2.09s 330524 tok, 321024 cached
+360K-06 chunked   6 decisions   2.10s 331484 tok, 321024 cached
+360K-06 chunked   7 decisions   3.17s 331496 tok, 321024 cached
+360K-06 chunked   8 decisions   1.89s 331856 tok, 321024 cached
+360K-06 chunked   9 decisions   2.07s 331316 tok, 321024 cached
+360K-06 chunked  10 decisions   2.16s 329372 tok, 321024 cached
+360K-06 chunked  11 decisions   2.54s 331568 tok, 321024 cached
+360K-06 chunked  12 decisions   2.60s 140888 tok, 135168 cached
+360K-07 chunked   0 decisions   2.40s 329636 tok, 321024 cached
+360K-07 chunked   1 decisions   1.85s 330056 tok, 321024 cached
+360K-07 chunked   2 decisions   3.13s 329744 tok, 321024 cached
+360K-07 chunked   3 decisions   5.60s 329324 tok, 321024 cached
+360K-07 chunked   4 decisions   2.94s 332960 tok, 321024 cached
+360K-07 chunked   5 decisions   2.06s 330980 tok, 321024 cached
+360K-07 chunked   6 decisions   5.50s 331160 tok, 321024 cached
+360K-07 chunked   7 decisions   2.40s 330908 tok, 321024 cached
+360K-07 chunked   8 decisions   1.98s 332432 tok, 321024 cached
+360K-07 chunked   9 decisions   2.44s 331100 tok, 321024 cached
+360K-07 chunked  10 decisions   3.35s 331856 tok, 321024 cached
+360K-07 chunked  11 decisions   3.49s 330488 tok, 321024 cached
+360K-07 chunked  12 decisions   1.37s 144104 tok, 135168 cached
+360K-08 chunked   0 decisions   3.25s 331040 tok, 321024 cached
+360K-08 chunked   1 decisions   3.04s 332168 tok, 321024 cached
+360K-08 chunked   2 decisions   3.44s 331052 tok, 321024 cached
+360K-08 chunked   3 decisions   4.60s 331892 tok, 321024 cached
+360K-08 chunked   4 decisions   3.12s 332156 tok, 321024 cached
+360K-08 chunked   5 decisions   2.44s 331256 tok, 321024 cached
+360K-08 chunked   6 decisions   2.61s 330704 tok, 321024 cached
+360K-08 chunked   7 decisions   3.72s 331940 tok, 321024 cached
+360K-08 chunked   8 decisions   3.39s 331352 tok, 321024 cached
+360K-08 chunked   9 decisions   3.09s 329924 tok, 321024 cached
+360K-08 chunked  10 decisions   2.93s 331880 tok, 321024 cached
+360K-08 chunked  11 decisions   3.06s 331724 tok, 321024 cached
+360K-08 chunked  12 decisions   1.76s 144440 tok, 135168 cached
+360K-09 chunked   0 decisions   2.86s 326840 tok, 321024 cached
+360K-09 chunked   1 decisions   2.55s 331652 tok, 321024 cached
+360K-09 chunked   2 decisions   4.04s 330692 tok, 321024 cached
+360K-09 chunked   3 decisions   3.29s 331472 tok, 321024 cached
+360K-09 chunked   4 decisions   3.20s 332096 tok, 321024 cached
+360K-09 chunked   5 decisions   3.25s 329372 tok, 321024 cached
+360K-09 chunked   6 decisions   2.41s 330056 tok, 321024 cached
+360K-09 chunked   7 decisions   4.87s 328904 tok, 321024 cached
+360K-09 chunked   8 decisions   4.09s 331964 tok, 321024 cached
+360K-09 chunked   9 decisions   4.34s 330704 tok, 321024 cached
+360K-09 chunked  10 decisions   1.94s 331784 tok, 321024 cached
+360K-09 chunked  11 decisions   2.90s 329660 tok, 321024 cached
+360K-09 chunked  12 decisions   1.45s 145964 tok, 135168 cached
+360K-10 chunked   0 decisions   2.50s 330608 tok, 321024 cached
+360K-10 chunked   1 decisions   2.54s 332396 tok, 321024 cached
+360K-10 chunked   2 decisions   2.24s 332768 tok, 321024 cached
+360K-10 chunked   3 decisions   4.17s 331664 tok, 321024 cached
+360K-10 chunked   4 decisions   3.33s 330812 tok, 321024 cached
+360K-10 chunked   5 decisions   2.03s 330764 tok, 321024 cached
+360K-10 chunked   6 decisions   2.13s 330740 tok, 321024 cached
+360K-10 chunked   7 decisions   3.71s 330020 tok, 321024 cached
+360K-10 chunked   8 decisions   3.12s 329540 tok, 321024 cached
+360K-10 chunked   9 decisions   3.04s 330404 tok, 321024 cached
+360K-10 chunked  10 decisions   2.31s 330200 tok, 321024 cached
+360K-10 chunked  11 decisions   3.59s 330704 tok, 321024 cached
+360K-10 chunked  12 decisions   4.03s 144428 tok, 135168 cached
+360K-11 chunked   0 decisions   3.64s 329132 tok, 321024 cached
+360K-11 chunked   1 decisions   2.03s 331712 tok, 321024 cached
+360K-11 chunked   2 decisions   3.23s 331652 tok, 321024 cached
+360K-11 chunked   3 decisions   2.40s 331640 tok, 321024 cached
+360K-11 chunked   4 decisions   3.63s 332996 tok, 321024 cached
+360K-11 chunked   5 decisions   3.76s 332108 tok, 321024 cached
+360K-11 chunked   6 decisions   3.21s 330584 tok, 321024 cached
+360K-11 chunked   7 decisions   3.05s 333872 tok, 321024 cached
+360K-11 chunked   8 decisions   2.30s 332408 tok, 321024 cached
+360K-11 chunked   9 decisions   3.36s 331160 tok, 321024 cached
+360K-11 chunked  10 decisions   2.75s 332216 tok, 321024 cached
+360K-11 chunked  11 decisions   2.72s 332144 tok, 321024 cached
+360K-11 chunked  12 decisions   2.68s 145220 tok, 135168 cached
+360K-12 chunked   0 decisions   4.32s 329936 tok, 321024 cached
+360K-12 chunked   1 decisions   2.21s 332924 tok, 321024 cached
+360K-12 chunked   2 decisions   4.41s 331412 tok, 321024 cached
+360K-12 chunked   3 decisions   2.11s 330860 tok, 321024 cached
+360K-12 chunked   4 decisions   3.01s 331256 tok, 321024 cached
+360K-12 chunked   5 decisions   2.85s 330536 tok, 321024 cached
+360K-12 chunked   6 decisions   2.47s 330632 tok, 321024 cached
+360K-12 chunked   7 decisions   1.89s 331316 tok, 321024 cached
+360K-12 chunked   8 decisions   3.63s 331616 tok, 321024 cached
+360K-12 chunked   9 decisions   2.04s 333968 tok, 321024 cached
+360K-12 chunked  10 decisions   4.18s 331064 tok, 321024 cached
+360K-12 chunked  11 decisions   3.98s 331364 tok, 321024 cached
+360K-12 chunked  12 decisions   1.35s 144164 tok, 135168 cached
+360K-13 chunked   0 decisions   1.83s 327344 tok, 321024 cached
+360K-13 chunked   1 decisions   1.94s 330968 tok, 321024 cached
+360K-13 chunked   2 decisions   2.19s 331820 tok, 321024 cached
+360K-13 chunked   3 decisions   2.91s 331172 tok, 321024 cached
+360K-13 chunked   4 decisions   1.98s 330008 tok, 321024 cached
+360K-13 chunked   5 decisions   3.53s 330920 tok, 321024 cached
+360K-13 chunked   6 decisions   2.09s 329864 tok, 321024 cached
+360K-13 chunked   7 decisions   2.58s 330992 tok, 321024 cached
+360K-13 chunked   8 decisions   1.84s 330488 tok, 321024 cached
+360K-13 chunked   9 decisions   3.15s 330128 tok, 321024 cached
+360K-13 chunked  10 decisions   6.91s 330560 tok, 321024 cached
+360K-13 chunked  11 decisions   2.83s 331160 tok, 321024 cached
+360K-13 chunked  12 decisions   1.18s 143492 tok, 135168 cached
+360K-14 chunked   0 decisions   6.17s 329756 tok, 321024 cached
+360K-14 chunked   1 decisions   2.60s 331604 tok, 321024 cached
+360K-14 chunked   2 decisions   5.18s 331412 tok, 321024 cached
+360K-14 chunked   3 decisions   1.91s 330596 tok, 321024 cached
+360K-14 chunked   4 decisions   3.39s 332168 tok, 321024 cached
+360K-14 chunked   5 decisions   3.88s 331232 tok, 321024 cached
+360K-14 chunked   6 decisions   2.90s 331232 tok, 321024 cached
+360K-14 chunked   7 decisions   3.16s 331592 tok, 321024 cached
+360K-14 chunked   8 decisions   2.53s 330704 tok, 321024 cached
+360K-14 chunked   9 decisions   2.30s 331988 tok, 321024 cached
+360K-14 chunked  10 decisions   2.12s 331700 tok, 321024 cached
+360K-14 chunked  11 decisions   2.17s 330800 tok, 321024 cached
+360K-14 chunked  12 decisions   1.68s 144824 tok, 135168 cached
+360K-15 chunked   0 decisions   3.15s 329252 tok, 321024 cached
+360K-15 chunked   1 decisions   3.44s 331592 tok, 321024 cached
+360K-15 chunked   2 decisions   1.93s 331448 tok, 321024 cached
+360K-15 chunked   3 decisions   2.03s 331424 tok, 321024 cached
+360K-15 chunked   4 decisions   2.18s 331136 tok, 321024 cached
+360K-15 chunked   5 decisions   3.06s 331196 tok, 321024 cached
+360K-15 chunked   6 decisions   2.07s 330536 tok, 321024 cached
+360K-15 chunked   7 decisions   2.56s 330836 tok, 321024 cached
+360K-15 chunked   8 decisions   3.48s 330344 tok, 321024 cached
+360K-15 chunked   9 decisions   3.20s 330728 tok, 321024 cached
+360K-15 chunked  10 decisions   2.12s 331004 tok, 321024 cached
+360K-15 chunked  11 decisions   2.13s 331352 tok, 321024 cached
+360K-15 chunked  12 decisions   2.21s 142736 tok, 135168 cached
+360K-16 chunked   0 decisions   2.48s 329060 tok, 321024 cached
+360K-16 chunked   1 decisions   1.93s 330368 tok, 321024 cached
+360K-16 chunked   2 decisions   2.30s 331172 tok, 321024 cached
+360K-16 chunked   3 decisions   2.12s 331568 tok, 321024 cached
+360K-16 chunked   4 decisions   3.00s 329240 tok, 321024 cached
+360K-16 chunked   5 decisions   2.55s 331760 tok, 321024 cached
+360K-16 chunked   6 decisions   2.78s 330812 tok, 321024 cached
+360K-16 chunked   7 decisions   3.10s 330332 tok, 321024 cached
+360K-16 chunked   8 decisions   2.24s 331724 tok, 321024 cached
+360K-16 chunked   9 decisions   2.48s 331364 tok, 321024 cached
+360K-16 chunked  10 decisions   1.90s 328952 tok, 321024 cached
+360K-16 chunked  11 decisions   2.92s 331520 tok, 321024 cached
+360K-16 chunked  12 decisions   1.28s 144080 tok, 135168 cached
+360K-17 chunked   0 decisions   2.48s 329804 tok, 321024 cached
+360K-17 chunked   1 decisions   2.81s 332012 tok, 321024 cached
+360K-17 chunked   2 decisions   2.75s 330560 tok, 321024 cached
+360K-17 chunked   3 decisions   2.42s 331400 tok, 321024 cached
+360K-17 chunked   4 decisions   3.32s 332540 tok, 321024 cached
+360K-17 chunked   5 decisions   3.10s 330236 tok, 321024 cached
+360K-17 chunked   6 decisions   1.99s 331436 tok, 321024 cached
+360K-17 chunked   7 decisions   1.93s 331448 tok, 321024 cached
+360K-17 chunked   8 decisions   2.91s 330764 tok, 321024 cached
+360K-17 chunked   9 decisions   3.18s 330056 tok, 321024 cached
+360K-17 chunked  10 decisions   3.18s 329408 tok, 321024 cached
+360K-17 chunked  11 decisions   2.34s 330200 tok, 321024 cached
+360K-17 chunked  12 decisions   2.67s 144728 tok, 135168 cached
+360K-18 chunked   0 decisions   1.98s 330188 tok, 321024 cached
+360K-18 chunked   1 decisions   3.39s 331496 tok, 321024 cached
+360K-18 chunked   2 decisions   1.97s 330608 tok, 321024 cached
+360K-18 chunked   3 decisions   2.45s 330884 tok, 321024 cached
+360K-18 chunked   4 decisions   3.06s 331136 tok, 321024 cached
+360K-18 chunked   5 decisions   3.06s 330944 tok, 321024 cached
+360K-18 chunked   6 decisions   2.98s 330092 tok, 321024 cached
+360K-18 chunked   7 decisions   2.41s 331448 tok, 321024 cached
+360K-18 chunked   8 decisions   3.57s 329804 tok, 321024 cached
+360K-18 chunked   9 decisions   3.56s 329264 tok, 321024 cached
+360K-18 chunked  10 decisions   2.07s 331268 tok, 321024 cached
+360K-18 chunked  11 decisions   4.86s 332000 tok, 321024 cached
+360K-18 chunked  12 decisions   1.17s 143012 tok, 135168 cached
+360K-19 chunked   0 decisions   4.00s 330740 tok, 321024 cached
+360K-19 chunked   1 decisions   3.09s 330908 tok, 321024 cached
+360K-19 chunked   2 decisions   2.89s 332528 tok, 321024 cached
+360K-19 chunked   3 decisions   2.95s 332396 tok, 321024 cached
+360K-19 chunked   4 decisions   3.11s 332576 tok, 321024 cached
+360K-19 chunked   5 decisions   1.94s 331676 tok, 321024 cached
+360K-19 chunked   6 decisions   2.72s 330944 tok, 321024 cached
+360K-19 chunked   7 decisions   2.06s 330104 tok, 321024 cached
+360K-19 chunked   8 decisions   3.12s 331112 tok, 321024 cached
+360K-19 chunked   9 decisions   1.93s 331436 tok, 321024 cached
+360K-19 chunked  10 decisions   2.58s 331400 tok, 321024 cached
+360K-19 chunked  11 decisions   2.18s 331148 tok, 321024 cached
+360K-19 chunked  12 decisions   1.23s 144896 tok, 135168 cached
+DONE

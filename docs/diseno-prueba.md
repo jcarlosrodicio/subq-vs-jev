@@ -115,3 +115,11 @@ Con registros de 8K (entran los dos modelos), los mismos 10 registros:
 - **Calibración en registros largos:** se mide de 64K a 256K, los tamaños que los dos leen enteros. Antes incluía 360K y, en Jev, los trozos.
 - **Posición de la línea clave:** con Snap 1.3 sí importa en registros largos (98,3 %, 94,4 % y 92,9 % al 10, 50 y 90 % del registro).
 - **Precios:** 0,042 $ por millón en Jev (a mitad de precio hasta el 31 de diciembre) y 0,04 $ en SubQ según sus notas de versión; su página de modelos lo pone como gratis.
+
+## Modelo de nan (2026-12-29): qwen4-35b-a3b-decide
+
+- Mismas preguntas y registros que en la tercera ejecución. SubQ y Jev no se repiten: se comparan con sus respuestas del 17 de diciembre.
+- **Endpoint:** `/v1/decisions`, el propio de nan, con las preguntas traducidas a su formato. `/v1/systemone` acepta el mismo cuerpo que SubQ y Jev, pero cobra el registro entero por cada pregunta, sin descuento de caché. Hasta 30K se envía por los dos para medir cuánto influye.
+- **Contexto:** 262.144 tokens. Los registros de 64K a 256K van enteros; los de 360K, troceados como en Jev, de 4 en 4 (su latencia no vale para comparar).
+- **Límites de la comparación:** la latencia se midió otro día, y nan no publica una versión fijada del modelo.
+- Ejecutor: `bench/run_nan.py`. Comparación: `bench/compare_nan.py`. Datos: `results/nan-2026-12-29/`.
